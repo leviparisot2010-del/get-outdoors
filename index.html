@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Get outside near Marshall</title>
 <meta name="claude:search" content="An outdoor activity guide for Marshall and Logansport, Indiana. Has lists for Marshall and Logansport, and typing a town more than 35 miles away searches the web for a new list there. Browse and filter hiking trails, outdoor stores, paddling, scenic drives and other outings, drag a slider to set a distance up to 65 miles, narrow by activity, scenery, trail length or store type such as rock, knife and bait shops in pop-up filter sheets, then save favorites and mark the ones you have done. Shows time until sunset, a forecast link and icon cards under an illustrated header that fades every 10 seconds through 14 gently animated outdoor scenes such as climbing, fishing, a campfire, bison and a covered bridge. Also known as a trail finder or things to do app.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#1c4a39"><meta name="apple-mobile-web-app-title" content="Get Outdoors">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14201b);--ink:light-dark(#1d2a24,#eef3ec);--soft:light-dark(#53635a,#a9baaf);--line:light-dark(#d9ded6,#33443b);--green:light-dark(#1c4a39,#7fcaa6);--rust:light-dark(#a4441f,#f0966a);--tr:#2b6a4d;--card:light-dark(#f4f1ea,#1f2e27);--field:light-dark(#fbeedd,#22302a);--sky1:light-dark(#8ecbea,#101e35);--sky2:light-dark(#f3f1dc,#465272)}
@@ -645,4 +646,6 @@ let useLS=false;const local=()=>{ready=true;useLS=true;try{marks=JSON.parse(loca
  db.collection("areas").onSnapshot(s=>{for(const d of s.docs){const v=d.data();if(!areas[d.id]&&Array.isArray(v.items)&&v.items.length)areas[d.id]={key:d.id,name:String(v.name),lat:+v.lat,lon:+v.lon,items:[...v.items,...(MORE[v.name]||[])]}}
   if(cur==HOME&&st.area!="marshall"&&areas[st.area]){go(areas[st.area]);say("Showing your saved list for "+cur.name+".")}else go(cur)},()=>{});
  db.collection("marks").onSnapshot(s=>{if(!ready&&s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(t);marks=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));ready=true;draw()},()=>{clearTimeout(t);if(!ready){db=null;local()}})})();
+// installed app: keep a copy for use with no signal (not inside Claude)
+if(!window.claude&&"serviceWorker" in navigator&&location.protocol!="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }</script></body></html>
