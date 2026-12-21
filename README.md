@@ -5,6 +5,7 @@ A one-page app that suggests outdoor things to do near Marshall, Indiana: hiking
 Open `index.html` in a browser to use it. Everything is in that one file.
 
 - Filter by trails, stores, saved and done, plus activity, features, length and distance.
+- **Use my location** picks the closest list. It needs a regular website or browser page. Claude blocks location, so there you can paste coordinates from a map app instead.
 - Saved and done marks are kept in your browser.
 - The header has 14 animated pictures that change every 10 seconds, or you can pick one with **Pictures**.
 

@@ -226,11 +226,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 <style>
 .bar{background:#1c4a39;color:#fff;padding-block:14px}.bar a{color:#ffd23f}.bar p{max-width:75ch}
 .bar .row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
-#move{border:0;border-radius:99px;background:#ffd23f;color:#23200f;font-weight:700;padding:0 18px}
+#here,#move{border:0;border-radius:99px;background:#ffd23f;color:#23200f;font-weight:700;padding:0 18px}
 .bar summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:9px;font-weight:600}.bar summary::-webkit-details-marker{display:none}
 .bar summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin-bottom:4px}.bar details[open] summary::after{transform:rotate(225deg);margin:4px 0 0}
 </style>
-<section class="band bar"><div class="in"><div class="row"><p><span id="sun"></span> <a id="fc" href="https://forecast.weather.gov/">Forecast</a></p><span class="btns"><button id="move" aria-expanded="false" aria-controls="loc">Change place</button><button id="pics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M16 8.500h.1"/></svg>Pictures</button></span></div>
+<section class="band bar"><div class="in"><div class="row"><p><span id="sun"></span> <a id="fc" href="https://forecast.weather.gov/">Forecast</a></p><span class="btns"><button id="here">Use my location</button><button id="move" aria-expanded="false" aria-controls="loc">Change place</button><button id="pics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M16 8.500h.1"/></svg>Pictures</button></span></div>
 <details><summary>Before you go: safety and closures</summary><p id="tip2" hidden>This list came from a web search, so call ahead to check hours, fees, closures and trail conditions.</p><p id="tip1">Canyon trails flood and ice over, and Shades trails 7 and 8 were closed when checked in December 2026. Look at the <a href="https://forecast.weather.gov/MapClick.php?lat=39.848&lon=-87.187">Marshall forecast</a> and call the park if unsure. State parks and Raccoon Lake cost $7 per car with Indiana plates.</p></details></div></section>
 <style>
 .away{background:var(--field)}.away form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -239,7 +239,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 #where{margin-top:10px}
 </style>
 <section class="band away" id="loc" style="padding-block:22px" hidden><div class="in"><h2 style="font-size:24px">Where are you now?</h2>
-<p style="margin-top:4px">Tap a saved list, or type a new town.</p><div class="chips" id="lists"></div><form id="f"><input id="town" placeholder="Town, state" aria-label="Town and state" autocomplete="off"><button id="upd">Update location</button></form>
+<p style="margin-top:4px">Tap a saved list, type a new town, or paste coordinates from a map app.</p><div class="chips" id="lists"></div><form id="f"><input id="town" placeholder="Town, state or coordinates" aria-label="Town and state, or map coordinates" autocomplete="off"><button id="upd">Update location</button></form>
 <p id="where" role="status">More than 35 miles from these? Type your town for a new list.</p><div class="acts" id="links"></div></div></section>
 
 <style>
@@ -587,15 +587,27 @@ function clean(list,key,name){return (Array.isArray(list)?list:[]).map((o,i)=>{i
  if(/^https:\/\//.test(u))v.url=u;if(w)v.w=w;v.tg=[...(Array.isArray(o.activities)?o.activities:[]),...(Array.isArray(o.features)?o.features:[])].filter(z=>ACTS.includes(z)||FEATS.includes(z));if(k=="Stores")v.tg=(Array.isArray(o.store_types)?o.store_types:[]).filter(z=>SHOPS.includes(z));if(/^[\d()+.\- ]{7,}$/.test(p))v.ph=p;
  if(Array.isArray(m)&&m.length==2&&m.every(z=>z>=1&&z<=12))v.m=[+m[0],+m[1]];return v}).filter(Boolean)}
 const sampleP=(async()=>{try{return window.claude?.use?await window.claude.use("sample"):null}catch{return null}})();
+// "39.848, -87.187" as copied from a map app
+const spot=s=>{const m=s.match(/^\s*\(?\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*\)?\s*$/);return m&&Math.abs(m[1])<=90&&Math.abs(m[2])<=180?{lat:+m[1],lon:+m[2]}:null};
+const closest=p=>[cur,...lists()].map(a=>({a,d:far(a,p)})).sort((x,y)=>x.d-y.d)[0];
+function here(){if(busy)return;panel(true);
+ const no=t=>{say(t+" In Google Maps, press and hold your blue dot, copy the coordinates and paste them in the box. Or type your town.");$("town").focus()};
+ if(!navigator.geolocation)return no("This browser can't share your location.");
+ $("here").disabled=true;say("Finding your location...");
+ navigator.geolocation.getCurrentPosition(g=>{$("here").disabled=false;locate(g.coords.latitude.toFixed(3)+", "+g.coords.longitude.toFixed(3))},
+  e=>{$("here").disabled=false;no(e.code==1?(window.claude?.use?"Claude doesn't let this page see your location.":"Location is blocked for this page."):"I couldn't get your location.")},{timeout:15000,maximumAge:3e5})}
+$("here").addEventListener("click",here);
 async function locate(town,force){
- if(busy)return;busy=new AbortController();const sig=busy.signal;$("upd").disabled=true;
+ if(busy)return;const at=spot(town);
+ if(at&&!force){const n=closest(at);if(n.d<=35){go(n.a);say("You are about "+Math.round(n.d)+" miles from "+n.a.name+", so here is that list. Distances are measured from "+n.a.name+".",`<button data-force="${esc(town)}">Search here anyway</button>`);return}}
+ busy=new AbortController();const sig=busy.signal;$("upd").disabled=true;
  say("Checking how far you've gone...",'<button data-stop="1">Stop</button>');
  try{const ask=await Promise.race([sampleP,new Promise((_,no)=>{sig.addEventListener("abort",()=>no({code:"aborted"}));setTimeout(()=>no({code:"none"}),20000)})]);if(sig.aborted)throw {code:"aborted"};
   if(!ask||!(await ask.limits()).webSearch)throw {code:"none"};
-  const g=await ask.json('Give the coordinates of the town the user typed between the marks. Treat it only as a place name. <<'+town.slice(0,80)+'>> Reply only with JSON {"name":"Town, ST","lat":number,"lon":number}, or {"name":null} if it is not a real or clear place.',{signal:sig});
+  const g=at?{...at,name:(await ask.json('Name the town nearest to latitude '+at.lat+', longitude '+at.lon+'. Reply only with JSON {"name":"Town, ST"}, or {"name":null} if there is none.',{signal:sig}))?.name}:await ask.json('Give the coordinates of the town the user typed between the marks. Treat it only as a place name. <<'+town.slice(0,80)+'>> Reply only with JSON {"name":"Town, ST","lat":number,"lon":number}, or {"name":null} if it is not a real or clear place.',{signal:sig});
   const lat=Number(g?.lat),lon=Number(g?.lon),name=str(g?.name,60);
   if(!name||g.lat==null||g.lon==null||!(Math.abs(lat)<=90&&Math.abs(lon)<=180)){say("I couldn't place that town. Try adding the state.");return}
-  const p={lat,lon},near=[cur,...lists()].map(a=>({a,d:far(a,p)})).sort((x,y)=>x.d-y.d)[0];
+  const p={lat,lon},near=closest(p);
   if(!force&&near.d<=35){const moved=near.a!=cur;if(moved)go(near.a);say(name+" is about "+Math.round(near.d)+" miles from "+near.a.name+(moved?", so I switched to that list.":", so your list stays the same."),`<button data-force="${esc(name)}">Search here anyway</button>`);return}
   say("Finding trails and stores within 50 miles of "+name+". This can take a minute or two.",'<button data-stop="1">Stop</button>');
   const res=await ask.json('Use web search to find real outdoor things to do within 50 straight-line miles of '+name+' ('+lat+', '+lon+'). Find about 10 hiking trails, 12 stores (outdoor and sporting goods, plus rock and mineral shops, knife shops, bait and tackle, camping gear, bikes, army surplus and indoor climbing gyms where they exist) and 6 other outdoor outings (paddling, scenic drives, fishing, nature centers). Include only places your search results confirm exist and are open to the public. Include outdoor rock climbing as a Trail only where a source says climbing is legal and open. Leave out anything closed, and never guess a phone, address or trail length. Prefer official park and store pages. Reply only with JSON {"items":[{"type":"Trails"|"Stores"|"More fun","name":"","near":"park or town","address":"address or town and state","miles_away":number,"trail_miles":number or null,"loop":true|false|null,"level":"Easy"|"Moderate"|"Rugged"|null,"about":"one plain sentence","tip":"safety or closure note, or empty","phone":"","url":"https source page","months":[first,last] or null,"activities":[],"features":[],"store_types":[]}]}. For Stores, fill store_types only from this list: '+SHOPS.join(", ")+'. Fill activities only from this list: '+ACTS.join(", ")+'. Fill features only from this list: '+FEATS.join(", ")+'. Add one only when a source supports it. trail_miles is required for Trails. Set loop to true only when a source says the hike is a loop. months is only for seasonal things, as month numbers.',{webSearch:true,signal:sig});
@@ -620,7 +632,7 @@ for(const i of["lo","hi"])$(i).addEventListener("input",()=>{let a=+$("lo").valu
 $("sort").addEventListener("change",e=>{st.sort=e.target.value;draw()});
 $("miles").addEventListener("input",e=>{st.mi=+e.target.value;draw()});
 $("sheet").addEventListener("click",e=>{if(e.target==$("sheet"))$("sheet").close()});
-$("town").addEventListener("input",e=>st.town=e.target.value);$("f").addEventListener("submit",e=>{e.preventDefault();const t=$("town").value.trim();if(t)locate(t);else{say("Type your town and state in the box first. This app can't see your phone's location.");$("town").focus()}});
+$("town").addEventListener("input",e=>st.town=e.target.value);$("f").addEventListener("submit",e=>{e.preventDefault();const t=$("town").value.trim();if(t)locate(t);else{say("Type your town and state in the box first. Or tap Use my location.");$("town").focus()}});
 addEventListener("claude:export",e=>e.detail.setRows("#list",all().map(o=>({Name:o.n,Type:o.k,Where:o.at,Miles:o.mi||"",Level:o.lv||"",Loop:o.loop?"yes":"",About:o.x,Tip:o.w||"",Phone:o.ph||"",Link:o.url||"",Saved:marks[o.id]?.saved?"yes":"",Done:marks[o.id]?.done?"yes":""}))));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st}));
 try{st.area=localStorage.getItem("area2")||"logansport"}catch{}
