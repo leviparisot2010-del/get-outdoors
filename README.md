@@ -1,0 +1,11 @@
+# Get Outdoors
+
+A one-page app that suggests outdoor things to do near Marshall, Indiana: hiking trails, outdoor stores, climbing gyms and more.
+
+Open `index.html` in a browser to use it. Everything is in that one file.
+
+- Filter by trails, stores, saved and done, plus activity, features, length and distance.
+- Saved and done marks are kept in your browser.
+- The header has 14 animated pictures that change every 10 seconds, or you can pick one with **Pictures**.
+
+Searching for a new town needs Claude's web search, so it only works when the app is opened inside Claude.
