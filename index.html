@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Get outside near Marshall</title>
-<meta name="claude:search" content="An outdoor activity guide for Marshall and Logansport, Indiana. Has lists for Marshall and Logansport, and typing a town more than 35 miles away searches the web for a new list there. Browse and filter hiking trails, outdoor stores, paddling, scenic drives and other outings, drag a slider to set a distance up to 65 miles, narrow by activity, scenery, trail length or store type such as rock, knife and bait shops in pop-up filter sheets, then save favorites and mark the ones you have done. Shows time until sunset, a forecast link and icon cards under an illustrated header that fades every 10 seconds through 14 gently animated outdoor scenes such as climbing, fishing, a campfire, bison and a covered bridge. Also known as a trail finder or things to do app.">
+<title>Get Outdoors</title>
+<meta name="claude:search" content="An outdoor activity finder. Type a town, or paste map coordinates, and it searches the web for hiking trails, outdoor stores, paddling, scenic drives and other outings nearby. Filter by activity, scenery, trail length, store type and distance, then save favorites and mark the ones you have done. Has an illustrated header that fades through 14 animated outdoor scenes such as a campfire, bison and a covered bridge. Also known as a trail finder or things to do app.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#1c4a39"><meta name="apple-mobile-web-app-title" content="Get Outdoors">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;600;800&display=swap">
 <style>
@@ -221,7 +221,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 <path d="M592 344 584 366 578 386" stroke-width="9" fill="none"/><path d="M609 342 624 320 636 298" stroke-width="9" fill="none"/>
 <path d="M600 326v12" stroke-width="10"/><circle cx="600" cy="314" r="13" stroke="none"/><path d="M584 312h32" stroke-width="4"/><path d="M590 311q2-14 10-14t10 14z" stroke="none"/>
 <path d="M578 378 568 434" stroke-width="3.5" fill="none"/><path d="M638 302 664 246" stroke-width="3.5" fill="none"/></g><g class="brd"><path d="M340 170q10-10 20-2 10-8 20 2-10-4-20 2-10-6-20-2z" fill="#3a2440"/></g><g class="brd"><path d="M400 140q10-10 20-2 10-8 20 2-10-4-20 2-10-6-20-2z" fill="#3a2440"/></g><g class="brd"><path d="M900 160q10-10 20-2 10-8 20 2-10-4-20 2-10-6-20-2z" fill="#3a2440"/></g><rect x="0.0" y="-80.0" width="1200.0" height="700.0" fill="url(#ridge-sh)" pointer-events="none"/></svg>
-<div class="in"><h1 id="h1">Get outside near Logansport</h1></div>
+<div class="in"><h1 id="h1">Get outside near you</h1></div>
 </header>
 
 <style>
@@ -232,7 +232,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 .bar summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin-bottom:4px}.bar details[open] summary::after{transform:rotate(225deg);margin:4px 0 0}
 </style>
 <section class="band bar"><div class="in"><div class="row"><p><span id="sun"></span> <a id="fc" href="https://forecast.weather.gov/">Forecast</a></p><span class="btns"><button id="here">Use my location</button><button id="move" aria-expanded="false" aria-controls="loc">Change place</button><button id="pics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M16 8.500h.1"/></svg>Pictures</button></span></div>
-<details><summary>Before you go: safety and closures</summary><p id="tip2" hidden>This list came from a web search, so call ahead to check hours, fees, closures and trail conditions.</p><p id="tip1">Canyon trails flood and ice over, and Shades trails 7 and 8 were closed when checked in December 2026. Look at the <a href="https://forecast.weather.gov/MapClick.php?lat=39.848&lon=-87.187">Marshall forecast</a> and call the park if unsure. State parks and Raccoon Lake cost $7 per car with Indiana plates.</p></details></div></section>
+<details id="tips" hidden><summary>Before you go: safety and closures</summary><p>This list came from a web search, so call ahead to check hours, fees, closures and trail conditions.</p></details></div></section>
 <style>
 .away{background:var(--field)}.away form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .away input{flex:1 1 200px;max-width:380px;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
@@ -240,8 +240,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 #where{margin-top:10px}
 </style>
 <section class="band away" id="loc" style="padding-block:22px" hidden><div class="in"><h2 style="font-size:24px">Where are you now?</h2>
-<p style="margin-top:4px">Tap a saved list, type a new town, or paste coordinates from a map app.</p><div class="chips" id="lists"></div><form id="f"><input id="town" placeholder="Town, state or coordinates" aria-label="Town and state, or map coordinates" autocomplete="off"><button id="upd">Update location</button></form>
-<p id="where" role="status">More than 35 miles from these? Type your town for a new list.</p><div class="acts" id="links"></div></div></section>
+<p style="margin-top:4px">Type a town, tap Use my location, or paste coordinates from a map app.</p><div class="chips" id="lists"></div><form id="f"><input id="town" placeholder="Town, state or coordinates" aria-label="Town and state, or map coordinates" autocomplete="off"><button id="upd">Update location</button></form>
+<p id="where" role="status"></p><div class="acts" id="links"></div></div></section>
 
 <style>
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -264,8 +264,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 .lv{font-weight:700}.lv.Easy{color:light-dark(#1f7a4d,#7fd6a4)}.lv.Moderate{color:light-dark(#9a5b00,#f3bd5c)}.lv.Rugged{color:light-dark(#b3301b,#ff9a83)}
 .meta{font-size:15px;color:var(--soft);margin-top:2px}.more{color:var(--soft);font-size:15px;margin-top:6px}
 #note{color:var(--soft);margin-top:10px}
+.empty :is(#q,.stick,.dist,.sea,#sort){display:none}
 </style>
-<main class="band" style="padding-top:12px"><div class="in"><input id="q" type="search" placeholder="Search: waterfall, knives, bait" aria-label="Search places">
+<main class="band empty" style="padding-top:12px"><div class="in"><input id="q" type="search" placeholder="Search: waterfall, knives, bait" aria-label="Search places">
 <div class="stick"><div class="chips" id="types"></div><div class="chips" id="levels" aria-label="Trail options"></div><div class="chips" id="filt" aria-label="More filters"></div></div>
 <style>.dist{margin-top:16px;max-width:440px}.dist p{display:flex;justify-content:space-between;font-weight:600}
 #miles{width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer;--p:100%}
@@ -299,7 +300,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 <div class="foot2"><button id="show">Show places</button></div></div></dialog>
 
 <style>footer{color:var(--soft);font-size:14px}</style>
-<footer class="band"><div class="in" id="foot">Trail lengths and ratings come from the Indiana DNR pages, except Portland Arch (onX), Fern Cliff (Hiiker) and the parks run by others, which use their own pages. Activity and feature labels are our own, based on those same sources. Loops are marked only where a source describes one, so a hike without the label may still loop. Loop details come from DNR, AllTrails and local guides. A few easy or moderate ratings are our best judgment. The app covers 50 miles around Marshall. Distances are straight lines from the town of Marshall, so the drive is longer. Checked December 2026. Call stores for hours, especially around holidays.</div></footer>
+<footer class="band"><div class="in">Places come from web searches, so call ahead to check hours and closures. Distances are straight lines from the town, so the drive is longer.</div></footer>
 <style>#picd{width:100%;max-width:720px;max-height:88dvh;margin:auto auto 0;border:0;border-radius:18px 18px 0 0;padding:20px;background:var(--bg);color:var(--ink);overflow:auto}#picd::backdrop{background:#0009}
 .cld{animation:drift linear infinite}:root[data-theme=dark] .cld{opacity:.35}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cld{opacity:.35}}@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1500px)}}
 .shim{animation:shim 3.2s ease-in-out infinite alternate}.shim:nth-of-type(2n){animation-delay:-1.6s}.fls{stroke-dasharray:46 26;animation:fls 1.1s linear infinite}@keyframes fls{to{stroke-dashoffset:-72}}@media (prefers-reduced-motion:reduce){.fls{animation:none}}@keyframes shim{from{opacity:.25}to{opacity:.95}}
@@ -316,177 +317,27 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 <dialog id="picd" aria-labelledby="picT"><h2 id="picT">Pick a picture</h2><label class="sea"><input type="checkbox" id="pauto" checked>Change picture every 10 seconds</label><div id="pgrid"></div><button id="pdone">Done</button></dialog>
 
 <script>{
-const TR="https://www.in.gov/dnr/state-parks/parks-lakes/turkey-run-state-park/",SH="https://www.in.gov/dnr/state-parks/parks-lakes/shades-state-park/",RA="https://www.in.gov/dnr/state-parks/parks-lakes/cecil-m-harden-lake-raccoon-sra/";
-const tr={at:"Turkey Run State Park",d:2,ph:"765-597-2635",url:TR,to:"Turkey Run State Park, Marshall, IN"},sh={at:"Shades State Park",d:9,ph:"765-435-2810",url:SH,to:"Shades State Park, Waveland, IN"},ra={at:"Raccoon Lake",d:9,ph:"765-344-1412",url:RA,to:"1588 S Raccoon Parkway, Rockville, IN 47872"};
-const LOOPS=["trl","tr3","tr6","sh5","ra5","pa","tal","dep","wil","lp1","lt4","lt10","mc3","mc5","mc7","caf","eco","ecr","go1","go3","go4","go5","gha","gbc","gsq"],T=(id,p,n,mi,lv,x,w)=>({id,k:"Trails",loop:LOOPS.includes(id),n,mi,lv,x,w,...p}),S=(id,n,at,d,to,ph,x)=>({id,k:"Stores",n,at,d,to,ph,x}),F=(id,n,o)=>({id,k:"More fun",n,...o});
-const BASE=[
-T("tr3",tr,"Trail 3, the ladders",1.7,"Rugged","The famous one. Squeeze between the walls of Rocky and Bear hollows and climb the ladders.","Rated very rugged. Skip it when icy or when the creek is high."),
-T("trl",tr,"Big canyon loop: Trails 3, 10, 9 and 5",4.1,"Rugged","The full tour. Four trails join into one loop through the canyons, across the suspension bridge and up the ladders.","Trails 3 and 9 are very rugged. Skip it when icy or when the creek is high."),
-T("tr1",tr,"Trail 1, big trees and a covered bridge",3,"Moderate","Huge sycamores and black walnuts, plus a covered bridge.","Rated moderate to rugged. Parts can flood."),
-T("tr11",tr,"Trail 11, Log Church walk",.5,"Easy","A short stroll above Turkey Run Hollow to the Lieber Memorial and the Log Church."),
-T("tr10",tr,"Trail 10, Camel's Back",1.4,"Moderate","A scenic overlook and odd rock shapes carved by erosion."),
-T("tr6",tr,"Trail 6, deep canyon",.5,"Moderate","A quick canyon trip that hops a stream on stepping stones.","Rated moderate to rugged. Can flood."),
-T("tr4",tr,"Trail 4, Lusk home and coal mine",2,"Moderate","Follow a valley past an old quarry and a coal mine to the Lusk home.","Rated moderate to rugged. Can flood."),
-T("tr7",tr,"Trail 7, hemlocks",.7,"Moderate","Old-growth woods and hemlock trees.","Parts can flood."),
-T("tr8",tr,"Trail 8, creek walk",1.5,"Moderate","A peaceful path beside a small creek."),
-T("tr9",tr,"Trail 9, Boulder Canyon",1,"Rugged","The best place in the park to see old-growth forest. It reopened with rebuilt ladders after flood damage.","Rated very rugged."),
-T("sh1",sh,"Trail 1, Devil's Punchbowl",.75,"Moderate","Take the stairs by the Punchbowl down to the Silver Cascade waterfall.","Rated moderate to rugged. You come back up the same stairs."),
-T("sh2",sh,"Trail 2, Pearl Ravine",1.25,"Rugged","Sugar Creek views, the Steamboat Rock stairs, then up through Pearl Ravine.","Can be impassable at high water."),
-T("sh4",sh,"Trail 4, Frisz Ravine",.625,"Moderate","A steep ravine climb with steps and ladders.","Rated moderate to rugged. Can flood."),
-T("sh5",sh,"Trail 5, Kintz Ravine",.75,"Moderate","Look down on two ravines, then follow a streambed with steps and a ladder.","Rated moderate to rugged. Expect wet feet. Can flood."),
-T("sh6",sh,"Trail 6, Red Fox Ravine",.5,"Easy","A gentle walk from the pond along the ravine."),
-T("shb",{...sh,m:[4,10]},"Backpack trail and camp",2.5,"Moderate","Hike through mostly flat woods to a small camp with 7 backpack sites.","One way length. The camp is closed from late October to early April."),
-T("sh10",sh,"Trail 10 to Pine Hills",1.5,"Moderate","Walk to Indiana's first nature preserve, where narrow rock ridges called backbones stand over the creek.","The distance gets you to the preserve. Its own trails are extra, with steep drops."),
-T("ra1",ra,"Trail 1, lake overlooks",1.5,"Moderate","Three lake overlooks and an 1800s cemetery along the south shore.","Closed at high water."),
-T("ra2",ra,"Trail 2, paved path",.8,"Easy","A paved, accessible path through woods and ravines. Bikes welcome.","Closed at high water."),
-T("ra4",ra,"Trail 4, sandstone cliffs",2.1,"Rugged","Steep ground, sandstone cliffs and wide lake views.","Closed at high water."),
-T("ra5",ra,"Trail 5, woods and wildlife",1.4,"Moderate","Starts by Bluebird shelter and circles through young woods and built wildlife homes.","Closed at high water."),
-T("pa",{at:"Near Fountain",d:27,url:"https://visitindiana.in.gov/blog/post/a-nature-preserve-for-all-seasons/",to:"1599 W Scout Camp Rd, Covington, IN 47932"},"Portland Arch, north trail",.7,"Moderate","A short loop to one of the few natural stone arches in Indiana.","No restrooms on site. Park in the first lot."),
-T("fc",{at:"Near Greencastle",d:20,url:"https://www.nature.org/en-us/get-involved/how-to-help/places-we-protect/fern-cliff/",to:"39.60783,-86.9682"},"Fern Cliff Nature Preserve",1.1,"Easy","Sandstone cliffs and ravines covered in ferns and moss.","Out and back. Stay clear of the cliff edges. No climbing."),
-T("dob",{at:"Dobbs Park, Terre Haute",d:27,ph:"812-877-1095",url:"https://terrehaute.in.gov/departments/parks/parks-information/dobbs-memorial-park.html",to:"5170 E Poplar St, Terre Haute, IN 47803"},"Dobbs Park trails",3,"Easy","Wetlands, pine woods and old forest, plus a pond, playground and nature center.","About 3 miles in all, split into short trails. Call for nature center hours."),
-T("dep",{at:"Greencastle",d:22,ph:"765-658-1076",url:"https://depauw.edu/about/campus/naturepark",to:"1400 W County Road 125 S, Greencastle, IN 46135"},"DePauw Nature Park quarry",10,"Easy","Walk the rim or the floor of an old limestone quarry. Free to visit.","10 miles in all. Single trails run 0.4 to 1.9 miles. No swimming in the pond."),
-T("tal",{at:"Big Walnut, near Bainbridge",d:22,url:"https://www.nature.org/en-us/get-involved/how-to-help/places-we-protect/big-walnut/",to:"39.79679,-86.77741"},"Tall Timbers Trail",2.8,"Moderate","A forest loop with deep ravines and views of Big Walnut Creek.","Has 40-plus stairs. Only about five parking spots."),
-T("wil",{at:"Williamsport",d:31,url:"https://warrencountyfoundation.com/the-falls",to:"40.28638,-87.29302"},"Williamsport Falls",1.6,"Moderate","Indiana's tallest waterfall, a 90-foot drop right in town. The deck is steps from parking.","Often dry, so go after rain or snowmelt. The path below can be slick."),
-T("mc3",{at:"McCormick's Creek State Park",d:46,to:"250 McCormick's Creek Park Rd, Spencer, IN 47460",url:"https://www.in.gov/dnr/state-parks/parks-lakes/mccormicks-creek-state-park/",ph:"812-829-2235"},"Trail 3, falls and canyon",.8,"Rugged","Walk the creek bed through the canyon to the waterfall.","No bridges, so expect wet feet. Skip it in high water. Some park trails and the campground are still closed from a 2023 tornado."),
-T("mc5",{at:"McCormick's Creek State Park",d:46,to:"250 McCormick's Creek Park Rd, Spencer, IN 47460",url:"https://www.in.gov/dnr/state-parks/parks-lakes/mccormicks-creek-state-park/",ph:"812-829-2235"},"Trail 5, Wolf Cave",2,"Moderate","A forest loop through a nature preserve that leads to Wolf Cave.","Call to ask if the cave and trail are open."),
-T("mc7",{at:"McCormick's Creek State Park",d:46,to:"250 McCormick's Creek Park Rd, Spencer, IN 47460",url:"https://www.in.gov/dnr/state-parks/parks-lakes/mccormicks-creek-state-park/",ph:"812-829-2235"},"Trail 7, canyon rim and river",1.8,"Moderate","Follow the canyon rim down toward the White River, partly on a boardwalk."),
-T("caf",{at:"Cataract Falls SRA",d:35,to:"2605 N Cataract Rd, Spencer, IN 47460",url:"https://www.in.gov/dnr/state-parks/parks-lakes/cagles-mill-lake-lieber-and-cataract-falls-sra/",ph:"765-276-0194"},"Cataract Falls walk",1.6,"Moderate","See the upper and lower falls, Indiana's largest waterfall by volume, and a covered bridge.","No swimming or wading by the falls. You can also drive between them."),
-T("eco",{at:"Eagle Creek Park, Indianapolis",d:47,to:"7840 W 56th St, Indianapolis, IN 46254",url:"https://eaglecreekpark.org/maps-eagle-creek-park-trails",ph:"317-327-7110"},"Orange Trail",2.5,"Moderate","A wooded loop with stairs and steep hills in the south half of the park.","Cars pay $6 to $8 to get in."),
-T("ecr",{at:"Eagle Creek Park, Indianapolis",d:47,to:"7840 W 56th St, Indianapolis, IN 46254",url:"https://eaglecreekpark.org/maps-eagle-creek-park-trails",ph:"317-327-7110"},"Red Trail",6.75,"Moderate","The park's long loop, past the beach, marina and bird sanctuary.","Rated moderate to difficult. Cars pay $6 to $8 to get in."),
-T("mcb",{at:"West Lafayette",d:44,to:"1620 Lindberg Rd, West Lafayette, IN 47906",url:"https://www.westlafayette.in.gov/Home/Components/FacilityDirectory/FacilityDirectory/6/32",ph:"765-775-5172"},"Celery Bog footpath",1.5,"Easy","Look for birds from two viewing decks beside a big wetland.","Part of the area is wet after rain."),
-T("mct",{at:"West Lafayette",d:44,to:"1620 Lindberg Rd, West Lafayette, IN 47906",url:"https://www.westlafayette.in.gov/Home/Components/FacilityDirectory/FacilityDirectory/6/32",ph:"765-775-5172"},"Cattail Trail",4.3,"Easy","A long paved path past the bog, good for bikes, runs and walks."),
-S("mac","Academy Sports + Outdoors","Lafayette",43,"100 S Creasy Ln, Lafayette, IN 47905","765-237-6575","Large store for camping, fishing and hiking gear."),
-S("mge","Geneo's Hunting and Fishing","Lafayette",42,"310 S 16th St, Lafayette, IN 47905","765-269-9246","Hunting, fishing and archery shop with an indoor range. Closed Mondays."),
-S("smrks","The Rocksmiths","Montezuma",8,"5022 Tow Path Rd, Montezuma, IN 47862","765-592-4228","Family-run maker of handcrafted stone jewelry. Call before you go."),
-S("smhrb","Herbs and Heirlooms","Terre Haute",30,"1709 S 4th St, Terre Haute, IN 47802","812-234-2272","Packed little shop with crystals, stone jewelry, herbs and teas."),
-S("smenc","Enchanted Earth Company","Downtown Lafayette",42,"664 Main St, Lafayette, IN 47901","765-234-3957","Crystals and gemstones at a range of prices. Closed Sundays and Mondays."),
-S("smvon","Von's Cards and Beads","West Lafayette",42,"317 W State St, West Lafayette, IN 47906","765-743-1974","Stones, crystals and a huge wall of beads from around the world."),
-S("smhkw","Heritage Knife Works","Indianapolis, west side",47,"2220 Historic Oaks Blvd, Indianapolis, IN 46214","317-712-6500","Knives for sale, plus sharpening and engraving. Call or text before you come."),
-S("smjac","Jack's Live Bait and Tackle","Brazil",22,"2799 W County Rd 950 N, Brazil, IN 47834","812-241-8389","Live bait and lots of tackle, with plenty for catfish. Closed Mondays."),
-S("smvir","Virtuous Cycles","Lafayette",43,"215 N 10th St, Lafayette, IN 47901","765-201-0672","Bikes and repairs. Closed Sundays and Mondays."),
-S("smcrc","Crossroads Cyclery","Terre Haute",29,"1102 Ohio St, Terre Haute, IN 47807","812-242-2453","Bike shop known for quick repairs. Closed Sundays."),
-S("smsct","Lafayette Scout Trading Post","Lafayette",45,"6286 IN-26, Lafayette, IN 47905","765-237-9672","Scout uniforms and camp gear. Open only some days, so call first."),
-S("mclf","Climb Lafayette","Lafayette",41,"4650 Dale Dr, Lafayette, IN 47905","765-201-0055","Indoor climbing gym with routes that change often. Listed as closed Mondays. Call about day passes and gear rental."),
-S("mcor","Purdue climbing wall","West Lafayette",42,"355 N Martin Jischke Dr, West Lafayette, IN 47906","765-494-3110","Climbing and bouldering inside Purdue's rec center. Built for students, so call first to ask if guests can climb."),
-S("mhhc","Hoosier Heights","Carmel",51,"9850 Mayflower Park Dr, Carmel, IN 46032","317-802-9302","Big indoor climbing gym north of Indianapolis. Call about day passes and gear rental."),
-S("mepi","EPIC Climbing and Fitness","Indianapolis, west side",51,"1931 Stout Field W Dr, Indianapolis, IN 46241","317-247-1931","Indoor climbing gym near the airport. Call about day passes and gear rental."),
-S("mhhb","Hoosier Heights","Bloomington",59,"1008 S Rogers St, Bloomington, IN 47403","812-824-6414","Indoor climbing gym. Call about day passes and gear rental."),
-S("mrip","Ripple Boulder","Indianapolis, north side",55,"5255 Winthrop Ave Suite 600, Indianapolis, IN 46220","317-654-4664","Indoor bouldering gym, which means short walls and no ropes. Call about day passes."),
-S("mnms","North Mass","Indianapolis, near downtown",56,"1411 Roosevelt Ave, Indianapolis, IN 46201","317-953-6667","Indoor climbing gym. Call about day passes and gear rental."),
-S("mcti","Climb Time Indy","Indianapolis, northeast side",61,"8750 Corporation Dr, Indianapolis, IN 46256","317-596-3335","Indoor climbing gym. Call about day passes and gear rental."),
-S("mea","Meadow Sales Boot and Carhartt","Rockville",4,"1870 Nyesville Rd, Rockville, IN 47872","765-569-0777","Boots and warm work clothes, close to home. Closed Sundays."),
-S("run","Runnings","Crawfordsville",19,"1601 US-231, Crawfordsville, IN 47933","765-225-6688","Farm and outdoor store with boots, clothing and sporting goods."),
-S("dun","Dunham's Sports","Crawfordsville",19,"1602 Crawfordsville Square Dr, Crawfordsville, IN 47933","765-362-7739","Camping, fishing, hunting and boating gear."),
-S("bud","Beautiful Bud's Sports and Bait","Crawfordsville",19,"404 E South Blvd, Crawfordsville, IN 47933","765-362-0129","Hometown bait and tackle shop."),
-S("elk","Lonesome Elk Archery","Terre Haute, north side",20,"4323 E Head Ave, Terre Haute, IN 47805","812-466-2391","A dedicated archery shop. Closed Sundays and Mondays."),
-S("rka","Rural King","Avon",43,"7508 Beechwood Centre Rd, Avon, IN 46123","317-406-4054","Farm and outdoor store with workwear and sporting goods."),
-S("aav","Academy Sports + Outdoors","Avon",45,"9905 E US Hwy 36, Avon, IN 46123","317-510-6490","Large store for camping, fishing and hiking gear."),
-S("rk","Rural King","Terre Haute",28,"3235 Wabash Ave, Terre Haute, IN 47803","812-234-5800","Big farm and outdoor store that is easy to wander."),
-S("aca","Academy Sports + Outdoors","Terre Haute",32,"4444 S US Hwy 41, Terre Haute, IN 47802","812-231-5560","The biggest stop for camping gear, kayaks, bikes and fishing."),
-F("cb","Covered bridge drive",{at:"Starts in Rockville",d:6,to:"Parke County Courthouse, Rockville, IN",url:"https://www.coveredbridges.com/covered-bridges-list",x:"Parke County has 31 covered bridges and five marked driving routes. Each route is about 35 miles."}),
-F("bad","Badlands Off Road Park",{at:"Attica",d:30,ph:"765-762-2981",to:"3968 N Xavier Rd, Attica, IN 47918",url:"https://www.badlandsoffroad.com/map-hours-directions-off-road-park-dealership--hours",x:"More than 1,400 acres of dunes, woods, mud and rock for Jeeps, trucks, ATVs and dirt bikes.",w:"Closed Christmas Day. Call about rules, fees and rentals."}),
-F("ctr","Camp at Turkey Run",{...tr,x:"A big campground with 213 electric sites, close to the canyon trails.",w:"Call about winter camping and book ahead."}),
-F("csh","Camp at Shades",{...sh,x:"A quieter campground with 105 non-electric sites under dark skies.",w:"Call to ask if it is open for the season."}),
-F("cra","Camp at Raccoon Lake",{...ra,x:"Lakeside camping with electric, non-electric and primitive sites.",w:"Call about winter camping."}),
-F("man","Mansfield mill and bridge",{at:"Mansfield",d:13,to:"Mansfield Roller Mill, Mansfield, IN",url:RA,ph:"765-344-1412",x:"See the mill, the dam and an 1867 covered bridge together.",w:"Call to ask when mill tours run."}),
-F("nar","Narrows Covered Bridge",{at:"By Turkey Run",d:2,to:"Narrows Covered Bridge, Marshall, IN",url:TR,x:"A photo stop over Sugar Creek, right beside the park."}),
-F("star","Stargaze at Shades",{...sh,x:"The park has some of the darkest skies in Indiana. Bring a blanket and a red flashlight.",w:"You need a permit from the office to stay past 11 p.m."}),
-F("nc","Nature center and planetarium",{...tr,x:"A warm indoor stop with naturalists and a planetarium.",w:"Call first for hours and show times."}),
-F("lun","Lunch at Turkey Run Inn",{...tr,x:"The inn inside the park has a restaurant. Good after a cold hike.",w:"Call first for hours."}),
-F("haw","Hawthorn Park",{at:"Terre Haute, east side",d:25,to:"6067 E Old Maple Ave, Terre Haute, IN 47803",url:"https://www.terrehaute.com/things-to-do/outdoors/",x:"A 256-acre park with a lake, paved trails, playgrounds and an archery range."}),
-F("fish","Fish at Raccoon Lake",{...ra,x:"A 2,060-acre lake with bank fishing spots and boat ramps.",w:"In winter, launch only at the main ramp. Ask the office before stepping on any ice."}),
-F("arc","Archery range at Raccoon",{...ra,x:"A practice range and an archery trail near the gatehouse. Bring your own bow."}),
-F("can","Paddle Sugar Creek",{at:"Sugar Valley Canoe Trips",d:2,ph:"765-597-2364",to:"1467 E State Road 47, Marshall, IN 47859",url:"https://www.coveredbridges.com/things-to-do-1/sugar-valley-canoeing",m:[4,10],x:"Rent a canoe, kayak or tube and float under covered bridges.",w:"Runs April to October, weather permitting."}),
-F("cle","Paddle from Deer's Mill",{at:"Clements Canoes, by Shades",d:9,to:"8295 Indiana 234, Waveland, IN 47989",m:[4,10],x:"Canoe trips from a half day to an overnight with camping.",w:"Runs mid-April to mid-October."}),
-F("swim","Swim at the Raccoon beach",{...ra,m:[6,8],x:"Lake swimming, included once you pay to enter the park.",w:"Swim at your own risk. Rinse off after because of algae."}),
-F("fest","Covered Bridge Festival",{at:"All over Parke County",d:6,to:"Rockville, IN",url:"https://www.coveredbridges.com/",m:[10,10],x:"The big county-wide festival. It starts on the second Friday of October."})
-];
-const fp={at:"France Park",d:5,ph:"574-753-2928",url:"https://www.in.gov/counties/cass/france-park/activities/",to:"4505 W US Highway 24, Logansport, IN 46947"},pr={at:"Prophetstown State Park",d:30,ph:"765-567-4919",url:"https://www.in.gov/dnr/state-parks/parks-lakes/prophetstown-state-park/",to:"5545 Swisher Rd, West Lafayette, IN 47906"},ti={at:"Tippecanoe River State Park",d:28,ph:"574-946-3213",url:"https://www.in.gov/dnr/state-parks/parks-lakes/tippecanoe-river-state-park/",to:"4200 N US 35, Winamac, IN 46996"},mi={at:"Mississinewa Lake, Peru",d:22,ph:"765-473-6528",url:"https://www.in.gov/dnr/state-parks/parks-lakes/mississinewa-lake/",to:"4673 S 625 E, Peru, IN 46970"},de={at:"Delphi",d:21,url:"https://wabashanderiecanal.org/visit/trails/",to:"Wabash and Erie Canal Park, Delphi, IN"};
-const LOGAN={key:"logansport",name:"Logansport",lat:40.754,lon:-86.357,items:[
-T("lfp",fp,"France Park waterfall walk",1.4,"Moderate","See the waterfall, limestone cliffs and an old quarry lake. The park says it has 15 miles of trails, from flat to difficult.","Not every trail is marked, so ask for a map. No climbing on the cliffs. Call about winter hours and the gate fee."),
-T("lrb",{at:"Logansport",d:1,url:"https://www.traillink.com/trail/river-bluff-trail/",to:"River Bluff Trail, Logansport, IN"},"River Bluff Trail",1.3,"Easy","A paved, shady path above the Eel River with benches and picnic tables.","One way length. Some rough pavement from tree roots."),
-T("llt",{at:"Downtown Logansport",d:1,url:"https://www.traillink.com/trail/little-turtle-waterway-trail",to:"Little Turtle Waterway, Logansport, IN"},"Little Turtle Waterway",1,"Easy","A paved walk by the Wabash River with local art set into the path.","One way length."),
-T("lde",de,"Delphi Historic Trails",9.8,"Easy","Walk old canal towpaths and rail lines, with creek views along the way.","The whole network is about 10 miles. Pick a short piece."),
-T("lmo",{...de,d:19,url:"https://cityofdelphi.in.gov/community/recreation/biking-and-hiking-trails",to:"Monon High Bridge Trail, Delphi, IN"},"Monon High Bridge Trail",1.5,"Easy","Follow the old Monon Railroad bed to a very tall rail bridge over Deer Creek.","One way length. Return the same way. Stay off any closed part of the bridge."),
-T("lp1",pr,"Trail 1, tallgrass prairie",2.25,"Easy","Prairie, a fen and an old Christmas tree farm. Starts and ends at the same picnic lot.","No park access from State Road 225. Use I-65 exit 178."),
-T("lp3",pr,"Trail 3, where the rivers meet",3.5,"Moderate","Hike to the spot where the Tippecanoe joins the Wabash.","Closed during floods. Starts off Trail 2, so the full walk is longer."),
-T("lpb",pr,"Prophetstown bike and hike trail",3.5,"Easy","An easy trail for bikes and walkers that links the park's main stops.","The first part is paved."),
-T("lt4",ti,"Trail 4, Oxbow Lagoon",1.9,"Moderate","Follow the lagoon and river, then circle back through pines and fields."),
-T("lt1",ti,"Trail 1, fire tower",2.5,"Moderate","Cross sand hills and marsh on the way to the fire tower."),
-T("lt10",ti,"Trail 10, sand blow-outs",.8,"Moderate","A short circle around a prairie and bare sand hollows."),
-T("sam",{at:"Salamonie Lake",d:38,to:"9214 W Lost Bridge West, Andrews, IN 46702",url:"https://www.in.gov/dnr/state-parks/parks-lakes/salamonie-lake/",ph:"260-468-2125"},"Marsh Trail",1.5,"Easy","An easy lake-area walk through marshy ground."),
-T("sat",{at:"Salamonie Lake",d:38,to:"9214 W Lost Bridge West, Andrews, IN 46702",url:"https://www.in.gov/dnr/state-parks/parks-lakes/salamonie-lake/",ph:"260-468-2125"},"Tree Trail",1.25,"Moderate","A short woods hike near the lake."),
-T("sab",{at:"Salamonie Lake",d:38,to:"9214 W Lost Bridge West, Andrews, IN 46702",url:"https://www.in.gov/dnr/state-parks/parks-lakes/salamonie-lake/",ph:"260-468-2125"},"Bloodroot Trail",13,"Moderate","A long trail for hikers and bikers."),
-T("sak",{at:"Salamonie Lake",d:38,to:"9214 W Lost Bridge West, Andrews, IN 46702",url:"https://www.in.gov/dnr/state-parks/parks-lakes/salamonie-lake/",ph:"260-468-2125"},"Kin-Ti-On-Ki Bike Trail",5.5,"Easy","A beginner bike trail.","Built for biking."),
-T("lcb",{at:"West Lafayette",d:37,to:"1620 Lindberg Rd, West Lafayette, IN 47906",url:"https://www.westlafayette.in.gov/Home/Components/FacilityDirectory/FacilityDirectory/6/32",ph:"765-775-5172"},"Celery Bog footpath",1.5,"Easy","Look for birds from two viewing decks beside a big wetland.","Part of the area is wet after rain."),
-T("lct",{at:"West Lafayette",d:37,to:"1620 Lindberg Rd, West Lafayette, IN 47906",url:"https://www.westlafayette.in.gov/Home/Components/FacilityDirectory/FacilityDirectory/6/32",ph:"765-775-5172"},"Cattail Trail",4.3,"Easy","A long paved path past the bog, good for bikes, runs and walks."),
-S("lac","Academy Sports + Outdoors","Lafayette",35,"100 S Creasy Ln, Lafayette, IN 47905","765-237-6575","Large store for camping, fishing and hiking gear."),
-S("lge","Geneo's Hunting and Fishing","Lafayette",36,"310 S 16th St, Lafayette, IN 47905","765-269-9246","Hunting, fishing and archery shop with an indoor range. Closed Mondays."),
-F("sac","Camp at Salamonie Lake",{...{at:"Salamonie Lake",d:38,to:"9214 W Lost Bridge West, Andrews, IN 46702",url:"https://www.in.gov/dnr/state-parks/parks-lakes/salamonie-lake/",ph:"260-468-2125"},x:"More than 240 electric sites at Lost Bridge West, plus primitive sites.",w:"Call about winter camping."}),
-F("sas","Ski at Salamonie Lake",{...{at:"Salamonie Lake",d:38,to:"9214 W Lost Bridge West, Andrews, IN 46702",url:"https://www.in.gov/dnr/state-parks/parks-lakes/salamonie-lake/",ph:"260-468-2125"},m:[12,2],x:"A marked cross-country ski trail for snowy days.",w:"Call first to ask about snow and trail conditions."}),
-S("slenc","Enchanted Earth Company","Downtown Lafayette",36,"664 Main St, Lafayette, IN 47901","765-234-3957","Crystals and gemstones at a range of prices. Closed Sundays and Mondays."),
-S("slvon","Von's Cards and Beads","West Lafayette",37,"317 W State St, West Lafayette, IN 47906","765-743-1974","Stones, crystals and a huge wall of beads from around the world."),
-S("slroc","The Rock Shop","Downtown Logansport",0,"608 North St, Logansport, IN 46947","574-721-0130","Geodes, fossils, petrified wood and polished stones. Call for hours."),
-S("slcwc","Crystal Wand Creations","Downtown Kokomo",22,"206 N Buckeye St, Kokomo, IN 46901","765-457-7700","Tumbled and raw stones, crystals and jewelry. Closed Sundays and Mondays."),
-S("slhmc","Healingmoon Crystals","Converse",28,"202 Railroad St, Converse, IN 46919","","Small crystal shop. Usually open only Friday and Saturday afternoons."),
-S("sllcb2","Lake Cicott Bait and Tackle","Lake Cicott",9,"7698 W County Rd 50 N, Logansport, IN 46947","574-870-4435","Bait shop right by the lake. Closed Mondays."),
-S("sltwl","Twin Lakes Fish and Game","Monticello",21,"1880 N Francis St, Monticello, IN 47960","574-583-6635","Tackle and live bait near the Monticello lakes."),
-S("slbrz","Breezy Hill Bait and Tackle","Monticello",24,"3846 E Bailey Rd, Monticello, IN 47960","574-870-0652","Minnows, worms and advice on public fishing spots. Closed Sundays."),
-S("slwdy","Woody's Spillway Camp and Bait","Peru",21,"5686 E 375 S, Peru, IN 46970","765-473-6702","Bait, tackle and camp supplies by Mississinewa Lake."),
-S("slalc","Alley Cat Outfitters","Wabash",28,"100 Berry St, Wabash, IN 46992","260-560-4144","Backpacking, bike and kayak gear. Hours can be short, so call first."),
-S("slvir","Virtuous Cycles","Lafayette",36,"215 N 10th St, Lafayette, IN 47901","765-201-0672","Bikes and repairs. Closed Sundays and Mondays."),
-S("slsct","Lafayette Scout Trading Post","Lafayette",32,"6286 IN-26, Lafayette, IN 47905","765-237-9672","Scout uniforms and camp gear. Open only some days, so call first."),
-S("slbrs","Brian's Surplus","Greentown",26,"5925 E 00 N S, Greentown, IN 46936","765-628-3196","Shooting and reloading supplies. Open Thursday to Saturday."),
-S("lclf","Climb Lafayette","Lafayette",36,"4650 Dale Dr, Lafayette, IN 47905","765-201-0055","Indoor climbing gym with routes that change often. Listed as closed Mondays. Call about day passes and gear rental."),
-S("lcor","Purdue climbing wall","West Lafayette",37,"355 N Martin Jischke Dr, West Lafayette, IN 47906","765-494-3110","Climbing and bouldering inside Purdue's rec center. Built for students, so call first to ask if guests can climb."),
-S("lhhc","Hoosier Heights","Carmel",57,"9850 Mayflower Park Dr, Carmel, IN 46032","317-802-9302","Big indoor climbing gym north of Indianapolis. Call about day passes and gear rental."),
-S("lrip","Ripple Boulder","Indianapolis, north side",64,"5255 Winthrop Ave Suite 600, Indianapolis, IN 46220","317-654-4664","Indoor bouldering gym, which means short walls and no ropes. Call about day passes."),
-S("lcti","Climb Time Indy","Indianapolis, northeast side",60,"8750 Corporation Dr, Indianapolis, IN 46256","317-596-3335","Indoor climbing gym. Call about day passes and gear rental."),
-S("lwcc","Warehouse Climbing Co.","Goshen",64,"605 Logan St, Goshen, IN 46528","574-538-3121","Indoor climbing gym. Listed as closed Tuesdays."),
-S("ldh","Dale Hardy Supplies","Logansport",4,"683 N County Rd 225 W, Logansport, IN 46947","574-753-6843","Big selection of boots, rain gear and work clothes. Closed Sundays."),
-S("ldu","Dunham's Sports","Logansport",2,"3916 E Market St, Logansport, IN 46947","574-722-3359","Camping, fishing and hunting gear."),
-S("lrk","Rural King","Logansport",2,"3919 E Market St, Logansport, IN 46947","574-753-2030","Farm and outdoor store across from Dunham's."),
-S("lpf","P.F. Hendricks & Co.","Downtown Kokomo",22,"101 N Buckeye St, Kokomo, IN 46901","765-450-6417","Local shop for outdoor clothing and gear."),
-S("ldk","Dunham's Sports","Kokomo",23,"1156 S 17th St, Kokomo, IN 46902","765-453-0071","Large sporting goods store with fishing and camping gear."),
-F("lcp","Canal Park and center",{...de,x:"Learn the story of the Wabash and Erie Canal, then walk the towpath.",w:"Check center hours before you go."}),
-F("lcf","Camp at France Park",{...fp,x:"About 200 wooded campsites near the quarry lake and waterfall.",w:"Sources disagree on winter camping, so call first."}),
-F("lcn","Camp at Prophetstown",{...pr,x:"Campsites on the prairie, 55 with full hookups and 55 with electric.",w:"Call about winter camping."}),
-F("lfi","Fish at France Park",{...fp,x:"Cast a line in the lake below the park's waterfalls.",w:"You need a fishing license. No gas motors."}),
-F("lsw","Swim at France Park",{...fp,m:[6,8],x:"Swim in a clear quarry lake lined with cliffs.",w:"Call for swim dates and fees."}),
-F("lmi","Mississinewa Lake",{...mi,x:"A 3,210-acre lake with fishing, trails and disc golf.",w:"Old Frances Slocum Trail road is partly closed. Ask the office before stepping on any ice."}),
-F("lar","Outdoor archery range",{...mi,x:"A five-target range from 10 to 50 yards, near the Miami boat ramp. Bring your own bow."}),
-F("lsk","Cross-country ski",{...ti,m:[12,2],x:"When there's snow, the park is open for cross-country skiing.",w:"Bring your own skis. None to rent."})
-].map(o=>({...o,from:"Logansport"}))};
-const HOME={key:"marshall",name:"Marshall",lat:39.848,lon:-87.187,items:BASE};let areas={},cur=HOME,D=BASE,busy=null;const lists=()=>[HOME,LOGAN,...Object.values(areas)],get=k=>lists().find(a=>a.key==k);
+const HOME={key:"",name:"",items:[]};let areas={},cur=HOME,D=[],busy=null;const lists=()=>Object.values(areas),get=k=>areas[k];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const st={type:"All",lv:"Any level",now:true,mi:50,sort:"d",loop:false,q:"",town:"",area:"logansport",act:[],fe:[],sh:[],len:[0,10]};let marks={},db=null,ready=false;
+const st={type:"All",lv:"Any level",now:true,mi:50,sort:"d",loop:false,q:"",town:"",area:"",act:[],fe:[],sh:[],len:[0,10]};let marks={},db=null,ready=false;
 const ACTS=["Hiking","Walking","Trail running","Running","Mountain biking","Road biking","Bike touring","Off road driving","Scenic driving","Camping","Backpacking","Paddle sports","Rock climbing","Fishing","Swimming","Snowshoeing","Cross country skiing","Skiing"],
 FEATS=["Views","Forest","Wildflowers","Lake","River","Waterfall","Wildlife","Beach","Cave","Hot springs","Historic site","Rail trail","Event","City walk","Pub walk"];
-const SHOPS=["Rocks and gems","Knives","Camping gear","Fishing and bait","Hunting and archery","Bikes","Canoes and kayaks","Boots and clothing","Army surplus","Farm and outdoor","Climbing gyms"],STAG={mclf:[10],lclf:[10],mcor:[10],lcor:[10],mhhc:[10],lhhc:[10],mepi:[10],mhhb:[10],mrip:[10],lrip:[10],mnms:[10],mcti:[10],lcti:[10],lwcc:[10],gsc:[10],gadv:[10],mea:[7],run:[9,7],dun:[2,3,4],bud:[3],elk:[4],rk:[9],aca:[2,3,5,6],rka:[9,7],aav:[2,3,7],mac:[2,3,7],mge:[4,3],lac:[2,3,7],lge:[4,3],ldh:[7,1],ldu:[2,3,4],lrk:[9],lpf:[7],ldk:[2,3],gea:[2,6],gsw:[2,3,4],gac:[2,3,7],gdl:[2,3,4],grl:[9,7],smrks:[0],smhrb:[0],smenc:[0],slenc:[0],smvon:[0],slvon:[0],slroc:[0],slcwc:[0],slhmc:[0],sgddr:[0],sglrl:[0],sglmm:[0],sgcvz:[0],sgmcw:[0],smhkw:[1],sgbmk:[1],sgvdp:[8,1,2],sggij:[8,7,2],smjac:[3],sllcb2:[3],sltwl:[3,4],slbrz:[3],slwdy:[3,2],sghap:[3],sgjmb:[3],sgesb:[3],sgods:[3],slalc:[2,5,6],sgfwo:[5,6],smvir:[5],slvir:[5],smcrc:[5],smsct:[2],slsct:[2],slbrs:[4]};
+const SHOPS=["Rocks and gems","Knives","Camping gear","Fishing and bait","Hunting and archery","Bikes","Canoes and kayaks","Boots and clothing","Army surplus","Farm and outdoor","Climbing gyms"];
 const SWORDS=[[/\brocks?\b|\bgems?\b|crystal|mineral|fossil|lapidary/,0],[/\bkni(fe|ves)\b/,1],[/\bcamp(ing)?\b|backpack/,2],[/fishing|\bbait\b|tackle/,3],[/hunting|archery|\bguns?\b|firearm|ammo/,4],[/\bbikes?\b|bicycl|cyclery/,5],[/kayak|canoe|paddl/,6],[/\bboots?\b|clothing|workwear/,7],[/surplus/,8],[/\bfarm\b/,9],[/climb|bouldering/,10]];
-const TAG={gbc:"Rock climbing|Lake",gsq:"Rock climbing|Forest,Wildflowers,Historic site",mc3:"|Waterfall,River",mc5:"|Forest,Cave",mc7:"|Views,River",caf:"|Waterfall,River,Historic site",eco:"|Forest",ecr:"|Lake,Beach,Wildlife",mcb:"|Views,Wildlife",mct:"Running,Road biking|",lcb:"|Views,Wildlife",lct:"Running,Road biking|",
-sam:"|",sat:"|Forest",sab:"Mountain biking|",sak:"Road biking|",sac:"Camping|Lake",sas:"Cross country skiing|",go1:"|Wildlife",go3:"|Forest",go4:"|Forest,Lake",go5:"|Forest,Lake,Wildlife",gha:"|Lake",gfo:"|Forest,Wildlife",gem:"|Wildlife",ghc:"Camping|Lake,Forest",gol:"Camping|Wildlife",ggl:"Fishing|Lake",ggc:"Camping|Lake",ghs:"Swimming|Lake,Beach",
-tr3:"|Views,River",trl:"|Views,Forest,River",tr1:"|Forest,Historic site",tr11:"|Historic site",tr10:"|Views",tr6:"|River",tr4:"|Historic site",tr7:"|Forest",tr8:"|River",tr9:"|Forest",
-sh1:"|Waterfall",sh2:"|Views,River",sh4:"|Forest",sh5:"|River",sh10:"|River",shb:"Backpacking,Camping|Forest",ra1:"|Views,Lake,Historic site",ra2:"Running,Road biking|Forest,Lake",ra4:"|Views,Lake",ra5:"|Forest,Wildlife",
-pa:"|",fc:"|Forest",dob:"|Forest,Lake,Wildlife",dep:"Running|Views,Lake,Historic site",tal:"|Views,Forest,River",wil:"|Waterfall",cb:"Scenic driving|Historic site",bad:"Off road driving|",ctr:"Camping|",csh:"Camping|",cra:"Camping|Lake",
-man:"Scenic driving|Historic site",nar:"Scenic driving|Views,River,Historic site",star:"|Views",fish:"Fishing|Lake",haw:"Walking|Lake",can:"Paddle sports|River,Historic site",cle:"Paddle sports,Camping|River",swim:"Swimming|Lake,Beach",fest:"Scenic driving|Event,Historic site",
-lfp:"Mountain biking,Cross country skiing|Waterfall,Lake",lrb:"Running,Road biking|River,Rail trail",llt:"Running,Road biking,Fishing|River,Rail trail,City walk",lde:"Running,Bike touring,Cross country skiing,Fishing|River,Historic site,Rail trail,City walk",lmo:"Running|River,Historic site,Rail trail",
-lp1:"|",lp3:"|Views,River",lpb:"Running,Road biking|",lt4:"|Forest,River",lt1:"|Views,Wildlife",lt10:"|",lcp:"Walking|Historic site",lcf:"Camping|Lake,Waterfall",lcn:"Camping|",lfi:"Fishing|Lake,Waterfall",lsw:"Swimming|Lake,Beach",lmi:"Fishing|Lake",lsk:"Cross country skiing|"};
 // lists found by search: use the tags that came back, plus plain words in the description
 const WORDS=[[/climbing gym|rock[- ]climb|bouldering/,"Rock climbing"],[/\bwalk/,"Walking"],[/mountain bik/,"Mountain biking"],[/cycl|(^|[^n] )bik(e|ing)\b/,"Road biking"],[/off[- ]?road (park|driv|vehic)|\batvs?\b|4x4/,"Off road driving"],[/scenic (drive|byway)/,"Scenic driving"],[/\bcamp(ing|sites?|grounds?)\b/,"Camping"],[/backpack/,"Backpacking"],[/paddl|kayak|canoe/,"Paddle sports"],[/fishing/,"Fishing"],[/swim/,"Swimming"],[/snowshoe/,"Snowshoeing"],[/cross[- ]country ski/,"Cross country skiing"],
 [/views?\b|overlook/,"Views"],[/forest|\bwoods\b|wooded/,"Forest"],[/wildflower/,"Wildflowers"],[/\blakes?\b|reservoir|\bpond/,"Lake"],[/\brivers?\b|riverside|\bcreek/,"River"],[/waterfall/,"Waterfall"],[/wildlife|bird|nature preserve/,"Wildlife"],[/\bbeach/,"Beach"],[/\bcaves?\b/,"Cave"],[/hot springs?/,"Hot springs"],[/historic|\bcanal\b|covered bridge/,"Historic site"],[/rail[- ]trail/,"Rail trail"],[/festival/,"Event"],[/downtown/,"City walk"],[/brewery|\bpub\b/,"Pub walk"]];
 const tags=o=>{const t=new Set(Array.isArray(o.tg)?o.tg:[]);
  if(o.k=="Trails"){t.add("Hiking");if(o.lv=="Easy")t.add("Walking");if(o.lv!="Rugged"&&o.mi>=1)t.add("Trail running")}
- if(o.k=="Stores"){if(STAG[o.id])STAG[o.id].forEach(i=>t.add(SHOPS[i]));else{const z=(o.n+" "+o.x).toLowerCase();SWORDS.forEach(([a,i])=>a.test(z)&&t.add(SHOPS[i]))}}
+ if(o.k=="Stores"){const z=(o.n+" "+o.x).toLowerCase();SWORDS.forEach(([a,i])=>a.test(z)&&t.add(SHOPS[i]))}
  if(t.has("Climbing gyms"))t.add("Rock climbing");
- if(o.k!="Stores")if(TAG[o.id])TAG[o.id].split(/[|,]/).forEach(x=>x&&t.add(x));
- else if(o.from!="Logansport"&&o.from){const z=(o.n+" "+o.x+" "+(o.at||"")).toLowerCase();WORDS.forEach(([a,b])=>a.test(z)&&t.add(b))}
+ if(o.k!="Stores"){const z=(o.n+" "+o.x+" "+(o.at||"")).toLowerCase();WORDS.forEach(([a,b])=>a.test(z)&&t.add(b))}
  TAGS.set(o.id,t);return t};
 const TAGS=new Map(),tg=o=>TAGS.get(o.id)||tags(o);
 const all=()=>lists().flatMap(a=>a.items);
 const inSeason=o=>{const m=new Date().getMonth()+1;return !o.m||(o.m[0]<=o.m[1]?m>=o.m[0]&&m<=o.m[1]:m>=o.m[0]||m<=o.m[1])};
 const map=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
-const near=o=>{const d=o.d<1?"under 1 mi":"about "+o.d+" mi";return o.from&&o.from!=cur.name||!o.from&&cur!=HOME?d+" from "+(o.from||"Marshall"):d+" away"};
+const near=o=>{const d=o.d<1?"under 1 mi":"about "+o.d+" mi";return o.from!=cur.name?d+" from "+o.from:d+" away"};
 const PNAME={"climb": "Rock climbing", "fall": "Waterfall", "lake": "Lake and canoe", "canyon": "Canyon", "fish": "Fishing at dawn", "snow": "Winter trail", "jeep": "Off-road", "bike": "Mountain biking", "fire": "Campfire night", "kayak": "River paddle", "bridge": "Covered bridge", "bison": "Bison prairie", "heron": "Marsh birding", "ridge": "Ridge at sunset"},PICS=Object.keys(PNAME),hero=document.querySelector(".hero");try{const v=localStorage.getItem("pic");if(PICS.includes(v))hero.dataset.pic=v}catch{}
 const setPic=v=>{hero.dataset.pic=v;try{localStorage.setItem("pic",v)}catch{}document.querySelectorAll("#pgrid button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p==v))};
 $("pics").addEventListener("click",()=>{if(!$("pgrid").children.length)$("pgrid").innerHTML=PICS.map(k=>`<button data-p="${k}" aria-pressed="${k==hero.dataset.pic}">${document.querySelector(`.hero>svg[data-pic="${k}"]`).outerHTML.replace(/(id="|url\(#|href="#)([\w-]+)/g,"$1p-$2").replace(' data-pic="'+k+'"',"")}<b>${PNAME[k]}</b></button>`).join("");$("picd").showModal()});
@@ -498,7 +349,7 @@ const IC={tree:"M12 3 7 9.500h2.500L5.500 15H18.500L14.500 9.500H17zM12 15v6",fa
 Object.assign(IC,{climb:"M4 2v20M4 5l4 3-3 4 4 4-3 6M15 5a1.700 1.700 0 1 0 .1 0M8 9l5 2 2-1v5l-4 2v4M15 15l3 3-1 3M17 3v3",walk:"M12 3a1.600 1.600 0 1 0 .1 0M12 8v6l3 7M12 14l-3 7M8 12l4-4 4 4",run:"M15 3a1.600 1.600 0 1 0 .1 0M13 8l-3 6 4 2-1 5M10 14l-5 3M7 10l3-3 3 1 2 3h3",pack:"M7 8h10v13H7zM9 8V6a3 3 0 0 1 6 0v2M9 14h6v4H9zM7 12H5v6h2M17 12h2v6h-2",flake:"M12 3v18M4 7.500l16 9M20 7.500l-16 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500",flower:"M12 6a2.500 2.500 0 1 0 .1 0M12 11v10M12 17q-5 0-6-4 5 0 6 4M12 19q5 0 6-4-5 0-6 4M8.500 4.500 10 6M15.500 4.500 14 6M12 2v2",river:"M8 3q-4 5 2 9t-1 9M15 3q-4 5 2 9t-1 9",paw:"M12 12q5 3 4 6t-4 1-4-1 4-6zM6 9v1.500M10 5v2M14 5v2M18 9v1.500",sun:"M12 6a4 4 0 1 0 .1 0M12 2v1M5 5l1 1M19 5l-1 1M3 10h1M20 10h1M3 18q3-3 6 0t6 0 6 0",cave:"M2 20 6 8l5-4 7 3 4 13zM9 20v-4a3 3 0 0 1 6 0v4",steam:"M4 13h16q0 7-8 7t-8-7zM8 10q-2-2 0-3.500T8 3M12 10q-2-2 0-3.500T12 3M16 10q-2-2 0-3.500T16 3",rail:"M8 3 5 21M16 3l3 18M7.500 7h9M7 11h10M6.300 15h11.400M5.500 19h13",cal:"M4 6h16v15H4zM4 11h16M8 3v5M16 3v5M9 16l2 2 4-4",city:"M4 21V9h7v12M11 21V4h9v17M2 21h20M7 13h1M7 17h1M14.500 8h2M14.500 12h2M14.500 16h2",mug:"M5 7h11v13H5zM16 10h4v7h-4M8.500 11v5M12.500 11v5",barn:"M4 21V10l8-6 8 6v11zM9 21v-7h6v7M9 14l6 7M15 14l-6 7"});
 const PIC={"Climbing gyms":"climb","Rock climbing":"climb",Hiking:"hill",Walking:"walk","Trail running":"run",Running:"run","Mountain biking":"bike","Road biking":"bike","Bike touring":"bike","Off road driving":"car","Scenic driving":"car",Camping:"tent",Backpacking:"pack","Paddle sports":"boat",Fishing:"fish",Swimming:"wave",Snowshoeing:"flake","Cross country skiing":"ski",Skiing:"ski",Views:"hill",Forest:"tree",Wildflowers:"flower",Lake:"wave",River:"river",Waterfall:"fall",Wildlife:"paw",Beach:"sun",Cave:"cave","Hot springs":"steam","Historic site":"arch","Rail trail":"rail",Event:"cal","City walk":"city","Pub walk":"mug","Rocks and gems":"gem",Knives:"knife","Camping gear":"tent","Fishing and bait":"fish","Hunting and archery":"bow",Bikes:"bike","Canoes and kayaks":"boat","Boots and clothing":"boot","Army surplus":"pack","Farm and outdoor":"barn"};
 const RULE={Trails:[["Rock climbing","climb"],["Waterfall","fall"],["River","wave"],["Lake","wave"],["Views","hill"],["Historic site","arch"]],Stores:[["Climbing gyms","climb"],["Rocks and gems","gem"],["Camping gear","tent"],["Fishing and bait","fish"],["Bikes","bike"],["Canoes and kayaks","boat"],["Hunting and archery","bow"],["Boots and clothing","boot"],["Knives","knife"]],"More fun":[["Rock climbing","climb"],["Camping","tent"],["Fishing","fish"],["Paddle sports","boat"],["Cross country skiing","ski"],["Swimming","wave"],["Off road driving","car"],["Scenic driving","car"],["Lake","wave"],["River","wave"],["Historic site","arch"]]};
-const icon=o=>{const t=tg(o),k=o.id=="lar"||o.id=="arc"?"bow":(RULE[o.k].find(a=>t.has(a[0]))||[,{Trails:"tree",Stores:"bag","More fun":"star"}[o.k]])[1];return `<span class="ic ${{Trails:"t",Stores:"s","More fun":"m"}[o.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg></span>`};
+const icon=o=>{const t=tg(o),k=(RULE[o.k].find(a=>t.has(a[0]))||[,{Trails:"tree",Stores:"bag","More fun":"star"}[o.k]])[1];return `<span class="ic ${{Trails:"t",Stores:"s","More fun":"m"}[o.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg></span>`};
 const body=(o,h)=>`<div class="hd">${icon(o)}<div><${h}>${esc(o.n)}</${h}><p class="meta">${o.k=="Trails"?`<b class="lv ${esc(o.lv)}">${esc(o.lv)}</b> · ${o.mi} mi${o.loop?" loop":""} · `:""}${near(o)}</p></div></div>${o.at?`<p class="meta" style="margin:0 0 4px">${esc(o.at)}</p>`:""}<p>${esc(o.x)}</p>${o.w?`<p class="more">${esc(o.w)}</p>`:""}${o.ph?`<p class="more"><a href="tel:${esc(o.ph.replace(/[^\d+]/g,""))}">${esc(o.ph)}</a></p>`:""}<div class="acts"><a class="dir" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.to)}">Directions</a>${["saved","done"].map(f=>`<button data-id="${o.id}" data-f="${f}" aria-pressed="${!!marks[o.id]?.[f]}" ${ready?"":"disabled"}>${f=="saved"?(marks[o.id]?.saved?"Saved":"Save"):(marks[o.id]?.done?"Done it":"Mark done")}</button>`).join("")}${o.url?`<a href="${esc(o.url)}">Details</a>`:""}</div>`;
 const lenOn=s=>s.len[0]>0||s.len[1]<10;
 const found=(st0=st)=>{const st=st0;return (/Saved|Done/.test(st.type)?all():D).filter(o=>{
@@ -521,7 +372,7 @@ function draw(){
  if($("sheet").open)sheet();
  const r=found();$("list").innerHTML=r.map(o=>`<article>${body(o,"h3")}</article>`).join("");
  const ex=st.mi<65&&!/Saved|Done/.test(st.type)?found({...st,mi:65}).length-r.length:0;$("more").hidden=!ex;$("more").textContent="Show "+ex+" more, up to 65 miles away";
- $("note").textContent=msg||(r.length?r.length+(r.length==1?" place":" places"):st.type=="Saved"?"Nothing saved yet. Tap Save on anything you like.":st.type=="Done"?"Nothing marked done yet. Go make a memory.":"No matches. Try a different word or filter.");}
+ document.querySelector("main").classList.toggle("empty",!lists().length);$("note").textContent=msg||(!lists().length?"No places yet. Type a town above, or tap Use my location.":r.length?r.length+(r.length==1?" place":" places"):st.type=="Saved"?"Nothing saved yet. Tap Save on anything you like.":st.type=="Done"?"Nothing marked done yet. Go make a memory.":"No matches. Try a different word or filter.");}
 const lenText=()=>st.len[0]+" to "+(st.len[1]<10?st.len[1]:"10+")+" mi";
 let open="";
 function sheet(){$("shT").textContent={act:"Activity",fe:"Features",len:"Length",sh:"Store type"}[open];$("lenBox").hidden=open!="len";$("opts").hidden=$("dim").hidden=open=="len";
@@ -533,13 +384,14 @@ const back=()=>"";
 function say(t,x=""){$("where").textContent=t;$("links").innerHTML=x+back()}
 const panel=v=>{$("loc").hidden=!v;$("move").setAttribute("aria-expanded",v);$("move").textContent=v?"Close":"Change place"};
 function sunset(lat,lon,day=new Date()){const q=Math.PI/180,noon=new Date(day.getFullYear(),day.getMonth(),day.getDate(),12),J=noon/864e5+2440587.5,n=Math.round(J-2451545+.0008+lon/360),M0=n-lon/360,M=(357.5291+.98560028*M0)%360,C=1.9148*Math.sin(M*q)+.02*Math.sin(2*M*q)+.0003*Math.sin(3*M*q),L=(M+C+282.9372)%360,tr=2451545+M0+.0053*Math.sin(M*q)-.0069*Math.sin(2*L*q),dec=Math.asin(Math.sin(L*q)*Math.sin(23.44*q)),c=(Math.sin(-.833*q)-Math.sin(lat*q)*Math.sin(dec))/(Math.cos(lat*q)*Math.cos(dec));return Math.abs(c)>1?null:new Date((tr+Math.acos(c)/q/360-2440587.5)*864e5)}
-function light(){const t=sunset(cur.lat,cur.lon);$("fc").href=`https://forecast.weather.gov/MapClick.php?lat=${cur.lat}&lon=${cur.lon}`;if(!t){$("sun").textContent="";return}
+function light(){if(cur==HOME){$("sun").textContent="";$("fc").href="https://forecast.weather.gov/";return}
+ const t=sunset(cur.lat,cur.lon);$("fc").href=`https://forecast.weather.gov/MapClick.php?lat=${cur.lat}&lon=${cur.lon}`;if(!t){$("sun").textContent="";return}
  const m=Math.round((t-new Date())/6e4),at=t.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
  $("sun").textContent=m>0?`Sunset ${at}, ${m>=60?Math.floor(m/60)+" hr ":""}${m%60} min of daylight left.`:`The sun set at ${at}.`}
 setInterval(()=>light(),6e4);
 function go(a){cur=a;D=a.items;st.area=a.key;try{localStorage.setItem("area2",a.key)}catch{}
- $("h1").textContent="Get outside near "+a.name;$("lists").innerHTML=lists().map(l=>`<button data-area="${esc(l.key)}" aria-pressed="${l==a}">${esc(l.name)}</button>`).join("");light();$("tip1").hidden=$("foot").hidden=a!=HOME;$("tip2").hidden=a==HOME;
- $("miles").setAttribute("aria-label","Distance from "+a.name);
+ $("h1").textContent="Get outside near "+(a.name||"you");$("lists").innerHTML=lists().map(l=>`<button data-area="${esc(l.key)}" aria-pressed="${l==a}">${esc(l.name)}</button>`).join("");light();$("tips").hidden=a==HOME;
+ $("miles").setAttribute("aria-label","Distance from "+(a.name||"town"));
  draw()}
 const far=(a,b)=>{const q=Math.PI/180,h=Math.sin((b.lat-a.lat)*q/2)**2+Math.cos(a.lat*q)*Math.cos(b.lat*q)*Math.sin((b.lon-a.lon)*q/2)**2;return 7918*Math.asin(Math.sqrt(h))};
 const str=(v,n)=>typeof v=="string"?v.trim().slice(0,n):"";
@@ -553,7 +405,7 @@ function clean(list,key,name){return (Array.isArray(list)?list:[]).map((o,i)=>{i
 const sampleP=(async()=>{try{return window.claude?.use?await window.claude.use("sample"):null}catch{return null}})();
 // "39.848, -87.187" as copied from a map app
 const spot=s=>{const m=s.match(/^\s*\(?\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*\)?\s*$/);return m&&Math.abs(m[1])<=90&&Math.abs(m[2])<=180?{lat:+m[1],lon:+m[2]}:null};
-const closest=p=>[cur,...lists()].map(a=>({a,d:far(a,p)})).sort((x,y)=>x.d-y.d)[0];
+const closest=p=>lists().map(a=>({a,d:far(a,p)})).sort((x,y)=>x.d-y.d)[0]||{d:1/0};
 function here(){if(busy)return;panel(true);
  const no=t=>{say(t+" In Google Maps, press and hold your blue dot, copy the coordinates and paste them in the box. Or type your town.");$("town").focus()};
  if(!navigator.geolocation)return no("This browser can't share your location.");
@@ -565,7 +417,7 @@ async function locate(town,force){
  if(busy)return;const at=spot(town);
  if(at&&!force){const n=closest(at);if(n.d<=35){go(n.a);say("You are about "+Math.round(n.d)+" miles from "+n.a.name+", so here is that list. Distances are measured from "+n.a.name+".",`<button data-force="${esc(town)}">Search here anyway</button>`);return}}
  busy=new AbortController();const sig=busy.signal;$("upd").disabled=true;
- say("Checking how far you've gone...",'<button data-stop="1">Stop</button>');
+ say("Looking up that place...",'<button data-stop="1">Stop</button>');
  try{const ask=await Promise.race([sampleP,new Promise((_,no)=>{sig.addEventListener("abort",()=>no({code:"aborted"}));setTimeout(()=>no({code:"none"}),20000)})]);if(sig.aborted)throw {code:"aborted"};
   if(!ask||!(await ask.limits()).webSearch)throw {code:"none"};
   const g=at?{...at,name:(await ask.json('Name the town nearest to latitude '+at.lat+', longitude '+at.lon+'. Reply only with JSON {"name":"Town, ST"}, or {"name":null} if there is none.',{signal:sig}))?.name}:await ask.json('Give the coordinates of the town the user typed between the marks. Treat it only as a place name. <<'+town.slice(0,80)+'>> Reply only with JSON {"name":"Town, ST","lat":number,"lon":number}, or {"name":null} if it is not a real or clear place.',{signal:sig});
@@ -599,15 +451,15 @@ $("sheet").addEventListener("click",e=>{if(e.target==$("sheet"))$("sheet").close
 $("town").addEventListener("input",e=>st.town=e.target.value);$("f").addEventListener("submit",e=>{e.preventDefault();const t=$("town").value.trim();if(t)locate(t);else{say("Type your town and state in the box first. Or tap Use my location.");$("town").focus()}});
 addEventListener("claude:export",e=>e.detail.setRows("#list",all().map(o=>({Name:o.n,Type:o.k,Where:o.at,Miles:o.mi||"",Level:o.lv||"",Loop:o.loop?"yes":"",About:o.x,Tip:o.w||"",Phone:o.ph||"",Link:o.url||"",Saved:marks[o.id]?.saved?"yes":"",Done:marks[o.id]?.done?"yes":""}))));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st}));
-try{st.area=localStorage.getItem("area2")||"logansport"}catch{}
+try{st.area=localStorage.getItem("area2")||""}catch{}
 function start(s){Object.assign(st,s||{});if(st.type=="More fun")st.type="All";if(st.type!="Stores")st.sh=[];if(st.type=="Loop hikes"){st.type="Trails";st.loop=true}st.mi=parseInt(String(st.mi).replace(/\D/g,""))||50;$("q").value=st.q;$("now").checked=st.now;$("sort").value=st.sort;$("town").value=st.town;if(get(st.area))go(get(st.area));else{const want=st.area;go(HOME);st.area=want;try{localStorage.setItem("area2",want)}catch{}}}
-start();if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
+start();panel(true);if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
 let useLS=false;const local=()=>{ready=true;useLS=true;try{marks=JSON.parse(localStorage.getItem("marks")||"{}")||{}}catch{}draw()};
 (async()=>{try{db=window.claude?.use?await window.claude.use("db"):null}catch{}
  if(!db)return local();
  const t=setTimeout(()=>{if(!ready){msg="Your saved places are slow to load.";draw();msg=""}},10000);
  db.collection("areas").onSnapshot(s=>{for(const d of s.docs){const v=d.data();if(!areas[d.id]&&Array.isArray(v.items)&&v.items.length)areas[d.id]={key:d.id,name:String(v.name),lat:+v.lat,lon:+v.lon,items:v.items}}
-  if(cur==HOME&&st.area!="marshall"&&areas[st.area]){go(areas[st.area]);say("Showing your saved list for "+cur.name+".")}else go(cur)},()=>{});
+  const a=areas[st.area]||lists()[0];if(cur==HOME&&a){go(a);say("Showing your saved list for "+a.name+".");panel(false)}else go(cur)},()=>{});
  db.collection("marks").onSnapshot(s=>{if(!ready&&s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(t);marks=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));ready=true;draw()},()=>{clearTimeout(t);if(!ready){db=null;local()}})})();
 // installed app: keep a copy for use with no signal (not inside Claude)
 if(!window.claude&&"serviceWorker" in navigator&&location.protocol!="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
