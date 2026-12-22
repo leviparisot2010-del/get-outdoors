@@ -457,43 +457,6 @@ F("lmi","Mississinewa Lake",{...mi,x:"A 3,210-acre lake with fishing, trails and
 F("lar","Outdoor archery range",{...mi,x:"A five-target range from 10 to 50 yards, near the Miami boat ramp. Bring your own bow."}),
 F("lsk","Cross-country ski",{...ti,m:[12,2],x:"When there's snow, the park is open for cross-country skiing.",w:"Bring your own skis. None to rent."})
 ].map(o=>({...o,from:"Logansport"}))};
-// extra places added to a list that was found by search
-const MORE={"Grover Hill, OH":[
-T("go1",{at:"Ouabache State Park, Bluffton",d:34,to:"4930 E State Road 201, Bluffton, IN 46714",url:"https://www.in.gov/dnr/state-parks/parks-lakes/ouabache-state-park/",ph:"260-824-0926"},"Trail 1, bison loop",1,"Easy","Circle a 20-acre pasture with live American bison."),
-T("go3",{at:"Ouabache State Park, Bluffton",d:34,to:"4930 E State Road 201, Bluffton, IN 46714",url:"https://www.in.gov/dnr/state-parks/parks-lakes/ouabache-state-park/",ph:"260-824-0926"},"Trail 3, woodland marsh",1.5,"Easy","A loop through oak and hickory woods and a marsh."),
-T("go4",{at:"Ouabache State Park, Bluffton",d:34,to:"4930 E State Road 201, Bluffton, IN 46714",url:"https://www.in.gov/dnr/state-parks/parks-lakes/ouabache-state-park/",ph:"260-824-0926"},"Trail 4, Kunkel Lake",3,"Moderate","A loop through pines and along the edge of the lake."),
-T("go5",{at:"Ouabache State Park, Bluffton",d:34,to:"4930 E State Road 201, Bluffton, IN 46714",url:"https://www.in.gov/dnr/state-parks/parks-lakes/ouabache-state-park/",ph:"260-824-0926"},"Trail 5, Ouabache Trail",6,"Moderate","The big loop around the whole park."),
-T("gbc",{at:"Whitehouse, OH",d:53,ph:"419-407-9701",url:"https://metroparkstoledo.com/discover/blog/posts/go-bouldering-at-blue-creek/",to:"Blue Creek Metropark, 7215 Providence St, Whitehouse, OH 43571"},"Blue Creek rock climbing",1,"Moderate","Climb a natural limestone wall without ropes, a short walk from parking. The park also has a 1-mile loop trail.","Bring crash pads and a partner, and stay low. Skip it when wet or icy."),
-T("gsq",{at:"Perrysburg, OH",d:64,ph:"419-353-1897",url:"https://www.ohioclimberscoalition.org/sawyer-quarry",to:"26940 Lime City Rd, Perrysburg, OH 43551"},"Sawyer Quarry rock climbing",1,"Moderate","Climb in an old limestone quarry, with 10-foot walls for bouldering and 25-foot walls for ropes. A 1-mile loop trail circles it.","Sign the waiver at the kiosk and bring your own gear. Only use ropes if you are trained. Call about closed walls."),
-T("gha",{at:"Harrison Lake State Park, Fayette",d:45,to:"26246 Harrison Lake Rd, Fayette, OH 43521",url:"https://www.americasstateparks.org/state-park/harrison-lake/",ph:"419-237-2593"},"Harrison Lake trail",3.5,"Easy","Walk all the way around the lake."),
-T("gfo",{at:"Fox Island County Park, Fort Wayne",d:35,to:"7324 Yohne Rd, Fort Wayne, IN 46809",url:"https://allencountyparks.org/parks/fox-island/",ph:"260-449-3180"},"Fox Island trails",7,"Easy","Wooded sand dunes, marsh and the largest forest in Allen County.","About 7 miles in all, split into shorter trails. Call for hours and fees."),
-T("gem",{at:"Eagle Marsh, Fort Wayne",d:34,to:"6801 Engle Rd, Fort Wayne, IN 46804",url:"https://indianabirdingtrail.com/pages/eagle-marsh-nature-preserve-birding-opportunities"},"Eagle Marsh walk",3,"Easy","A big wetland that is great for spotting birds. Free to visit.","Open sunrise to sunset. More than 10 miles of trails in all."),
-S("sgddr","DanDee Rocks","Fort Wayne",34,"6032 Highview Dr, Suite F, Fort Wayne, IN 46818","260-387-6764","Real rock shop with raw stone, rock tumbling and cutting classes. Closed Sundays."),
-S("sglrl","Love Rocks Lapidary","Ossian",27,"16624 Winchester Rd, Ossian, IN 46777","260-701-0312","Big choice of raw, cut and polished stones. Not open every weekend, so call first."),
-S("sglmm","The Luna Moon Market","Defiance",23,"1500 N Clinton St, Defiance, OH 43512","419-482-8783","Crystals, stones and oddities in the Defiance mall. Closed Tuesdays and Wednesdays."),
-S("sgcvz","Crystal Visionz","Lima",30,"2342 Shawnee Rd, Lima, OH 45805","567-825-8003","Crystals, stones and jewelry. Closed Sundays and Mondays."),
-S("sgmcw","Moonlight Crystals","Wapakoneta",36,"106 Park St, Wapakoneta, OH 45895","419-738-3029","Friendly small-town crystal shop. Closed Sundays and Mondays."),
-S("sgbmk","Blademan's Knife Shop","Fort Wayne, west side",37,"10361 Illinois Rd, Fort Wayne, IN 46814","260-739-5910","A true knife shop with many brands to handle, plus sharpening. Closed Sundays."),
-S("sgvdp","Variety Depo","Lima",29,"1710 Elida Rd, Lima, OH 45805","419-231-8768","Military-style clothing, camp food and some knives. Closed Sundays and Mondays."),
-S("sggij","G.I. Joe's Army Surplus","Fort Wayne",31,"1638 N Wells St, Fort Wayne, IN 46808","260-426-7859","Military surplus, gear bags, coats and gloves. Closed Sundays."),
-S("sghap","Happy Hookers Live Bait","Van Wert",12,"11230 US-127, Van Wert, OH 45891","567-371-5914","Live bait close to the Van Wert reservoirs. Call for hours."),
-S("sgjmb","J&M Bait and Tackle","Middle Point",10,"6590 Middle Point Wetzel Rd, Middle Point, OH 45863","567-371-5621","Small local tackle shop. Call to ask about live bait. Closed Mondays and Tuesdays."),
-S("sgesb","East Side Bait and Tackle","St. Marys",33,"360 Northway Dr, St Marys, OH 45885","419-733-8746","Bait and basic tackle by Grand Lake."),
-S("sgods","The Outdoorsman","St. Marys",33,"172 E Bank Rd, St Marys, OH 45885","419-394-5769","Large bait and lure selection, plus boat service."),
-S("sgfwo","Fort Wayne Outfitters","Fort Wayne",31,"1004 Cass St, Fort Wayne, IN 46808","260-420-3962","Bike shop with bike and kayak rentals by the river. Call about winter rentals."),
-S("gsc","Summit City Climbing Co.","Fort Wayne",29,"1331 E Berry St, Fort Wayne, IN 46803","","Indoor climbing gym with routes for beginners and up. Check hours and day passes before you go."),
-S("gadv","Adventus Climbing","Toledo",65,"2900 N Reynolds Rd, Toledo, OH 43615","419-724-5510","Indoor climbing gym. Call about day passes and gear rental."),
-S("gea","Earth Adventures Unlimited","Fort Wayne",32,"1804 W Main St, Fort Wayne, IN 46808","260-424-1420","Local shop for hiking, backpacking and paddling gear. Closed Sundays and Mondays."),
-S("gsw","Sportsman's Warehouse","Fort Wayne",33,"4408 Illinois Rd, Fort Wayne, IN 46804","260-616-7200","Big store for camping, hiking, fishing and hunting."),
-S("gac","Academy Sports + Outdoors","Fort Wayne",30,"614 E Coliseum Blvd, Fort Wayne, IN 46805","260-299-7860","Large store for camping, fishing and hiking gear."),
-S("gdl","Dunham's Sports","Lima",28,"2290 Elida Rd, Lima, OH 45805","419-223-0002","Camping, fishing and hunting gear."),
-S("grl","Runnings","Lima",28,"975 N Cable Rd, Lima, OH 45805","567-888-5588","Farm and outdoor store with clothing and sporting goods."),
-F("ghc","Camp at Harrison Lake",{...{at:"Harrison Lake State Park, Fayette",d:45,to:"26246 Harrison Lake Rd, Fayette, OH 43521",url:"https://www.americasstateparks.org/state-park/harrison-lake/",ph:"419-237-2593"},x:"Wooded lakeside campsites. Listings say it is open all year.",w:"Book on the Ohio reservation site before you go."}),
-F("gol","Camp at Ouabache",{...{at:"Ouabache State Park, Bluffton",d:34,to:"4930 E State Road 201, Bluffton, IN 46714",url:"https://www.in.gov/dnr/state-parks/parks-lakes/ouabache-state-park/",ph:"260-824-0926"},x:"Electric campsites close to the bison and trails.",w:"Call about winter camping."}),
-F("ggl","Fish at Grand Lake St. Marys",{...{at:"Grand Lake St. Marys State Park",d:33,to:"834 Edgewater Dr, St. Marys, OH 45885",url:"https://www.americasstateparks.org/state-park/grand-lake-st-marys/",ph:"419-394-3611"},x:"Fish or boat on a huge 13,500-acre lake.",w:"Ask the office before stepping on any ice."}),
-F("ggc","Camp at Grand Lake St. Marys",{...{at:"Grand Lake St. Marys State Park",d:33,to:"834 Edgewater Dr, St. Marys, OH 45885",url:"https://www.americasstateparks.org/state-park/grand-lake-st-marys/",ph:"419-394-3611"},x:"A lakeside state park campground. Listings say it is open all year.",w:"Call to confirm winter camping."}),
-F("ghs","Swim at Harrison Lake",{...{at:"Harrison Lake State Park, Fayette",d:45,to:"26246 Harrison Lake Rd, Fayette, OH 43521",url:"https://www.americasstateparks.org/state-park/harrison-lake/",ph:"419-237-2593"},m:[6,8],x:"A sandy swimming beach on a quiet lake.",w:"Swim at your own risk."})
-].map(o=>({...o,from:"Grover Hill, OH"}))};
 const HOME={key:"marshall",name:"Marshall",lat:39.848,lon:-87.187,items:BASE};let areas={},cur=HOME,D=BASE,busy=null;const lists=()=>[HOME,LOGAN,...Object.values(areas)],get=k=>lists().find(a=>a.key==k);
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const st={type:"All",lv:"Any level",now:true,mi:50,sort:"d",loop:false,q:"",town:"",area:"logansport",act:[],fe:[],sh:[],len:[0,10]};let marks={},db=null,ready=false;
@@ -643,7 +606,7 @@ let useLS=false;const local=()=>{ready=true;useLS=true;try{marks=JSON.parse(loca
 (async()=>{try{db=window.claude?.use?await window.claude.use("db"):null}catch{}
  if(!db)return local();
  const t=setTimeout(()=>{if(!ready){msg="Your saved places are slow to load.";draw();msg=""}},10000);
- db.collection("areas").onSnapshot(s=>{for(const d of s.docs){const v=d.data();if(!areas[d.id]&&Array.isArray(v.items)&&v.items.length)areas[d.id]={key:d.id,name:String(v.name),lat:+v.lat,lon:+v.lon,items:[...v.items,...(MORE[v.name]||[])]}}
+ db.collection("areas").onSnapshot(s=>{for(const d of s.docs){const v=d.data();if(!areas[d.id]&&Array.isArray(v.items)&&v.items.length)areas[d.id]={key:d.id,name:String(v.name),lat:+v.lat,lon:+v.lon,items:v.items}}
   if(cur==HOME&&st.area!="marshall"&&areas[st.area]){go(areas[st.area]);say("Showing your saved list for "+cur.name+".")}else go(cur)},()=>{});
  db.collection("marks").onSnapshot(s=>{if(!ready&&s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(t);marks=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));ready=true;draw()},()=>{clearTimeout(t);if(!ready){db=null;local()}})})();
 // installed app: keep a copy for use with no signal (not inside Claude)
